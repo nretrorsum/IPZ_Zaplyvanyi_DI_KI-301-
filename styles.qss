@@ -1,0 +1,72 @@
+/* Вимога 3: Стилі та колір... збереженні в окремому файлі. */
+
+/* Стиль для всіх кнопок */
+QPushButton {
+    background-color: #007BFF; /* Синій */
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+QPushButton:hover {
+    background-color: #0056b3; /* Темніший синій при наведенні */
+}
+
+QPushButton:pressed {
+    background-color: #004a99; /* Ще темніший при натисканні */
+}
+
+/* Окремий стиль для кнопки "Розповсюдження" за її ID (#DistributeButton) */
+/* Це імітує "небезпечну" операцію  */
+QPushButton#DistributeButton {
+    background-color: #DC3545; /* Червоний */
+}
+
+QPushButton#DistributeButton:hover {
+    background-color: #c82333;
+}
+
+QPushButton#DistributeButton:pressed {
+    background-color: #b01c2c;
+}
+
+/* Стиль для головного вікна */
+QMainWindow {
+    background-color: #f8f9fa; /* Світло-сірий фон */
+}
+
+/* Стиль для діалогових вікон */
+QDialog {
+    background-color: #ffffff; /* Білий фон */
+}
+
+/* Стиль для полів вводу */
+QLineEdit, QSpinBox {
+    padding: 5px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+QLineEdit:focus, QSpinBox:focus {
+    border-color: #007BFF; /* Підсвічування при фокусі */
+}
+
+/* Стиль для списку */
+QListWidget {
+    font-size: 16px;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+}
+
+QListWidget::item:hover {
+    background-color: #e9ecef; /* Світлий фон при наведенні на елемент */
+}
+
+QListWidget::item:selected {
+    background-color: #007BFF; /* Синій фон для обраного елемента */
+    color: white;
+}
