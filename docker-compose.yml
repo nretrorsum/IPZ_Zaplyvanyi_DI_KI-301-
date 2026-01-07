@@ -1,0 +1,35 @@
+services:
+  # Сервіс бази даних
+  db:
+    image: postgres:15-alpine
+    container_name: warehouse_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: 12345678
+      POSTGRES_DB: warehouse
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d warehouse"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: warehouse_app
+    ports:
+      - "65432:65432"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: warehouse
+      DB_USER: admin
+      DB_PASSWORD: 12345678
+
+volumes:
+  postgres_data:
